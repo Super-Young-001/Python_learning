@@ -1,17 +1,17 @@
-#### Python dowload
+## Python dowload
 
 python.org
 
-#### Python install 
+## Python install 
 
 - Add python.exe to PATH
 - python --version
 
-#### Python interpreter
+## Python interpreter
 
 interactive shell (command: python3/python)
 
-#### Tools
+## Tools
 
 - Editor (VS Code) or IDE (PyCharm) (Integrated development environment)
 - ctrl + `: to open integrated terminal
@@ -20,19 +20,19 @@ interactive shell (command: python3/python)
 
 - Extentions: python
 
-**Features：**
+#### **Features：**
 
 - linting
 - fomating code: extention: autopep8
   - settings - formatOnSave
 
-#### **Run codes:**
+## **Run codes:**
 
 - in terminal: python/python3 file_name.py
 - click **run** button
 - shorcuts: ctrl+ shift + P: run python file: "ctrl + R"
 
-#### Implementation:
+## Implementation:
 
 - C -> Compiler -> Machine Code -> CPU Process
 - Python -> CPython -> Python Bytecode -> Python Virtual Machine -> Machine Code
