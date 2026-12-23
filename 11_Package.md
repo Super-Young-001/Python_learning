@@ -108,4 +108,28 @@ from .module02 import func02
 my_package.func01()
 my_package.func02()
 ```
+### OS模块
+
+- 全称是Operating System，系统模块，是用来操作文件夹，文件，路径等
+- 属于第三方包，使用时候需要导包
+
+```python
+常用函数
+getcwd() # get current work directory
+chdir() # change directory
+mkdir() # make directory
+rmdir() # remove directory
+rename() # 改名
+listdir()  # 获取指定目录下，所有子级文件或者文件夹
+
+import os
+os.getcwd
+os.chdir("d:/") 
+os.mkdir('aa') #创建文件夹
+os.rmdir('aa') #删除文件夹
+os.rename('1.txt', '2.txt') #改名
+os.listdir('./')  #只是列出当前目录下所有子级文件或者文件夹(不包括子级的子级)
+os.listdir('d:/') 
+```
+
 
