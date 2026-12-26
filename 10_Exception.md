@@ -66,4 +66,52 @@ def func3():
 if __name__ == '_main_':
     func3()
 ```
+## 自定义管理器
+
+```python
+# 对于某段代码，可能执行会报异常，以下以打开文件举例
+file = open(r'.\code\a.txt', 'r')
+file.read()
+file.close()
+
+# 对于异常，我们可以用try...except...finally
+try:
+    file = open(r'.\code\a.txt', 'r')
+    print(file.read())
+except:
+    print('something is wrong')
+finally:
+    file.close()
+    
+# 上述代码仍然可能出现问题，比如忘记释放资源，忘记file.close(), 又或者可读性很差
+# 解决方案是用 with open() as ... 来规避
+with open(r'.\code\a.txt', 'r', encoding = 'utf-8') as file:
+    print(file.read())
+```
+
+```python
+# 上述with...as...方法的具体实现如下
+# 创建自定义类 MyFile
+class MyFile(object):
+    def __init__(self, file_name, file_mode):
+        self.file_name = file_name
+        self.file_mode = file_mode
+        self.file = None
+        
+    def __enter__(self):
+        self.file = open(self.name, self.mode)
+        return self.file
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.file.close()
+        print('released resources')
+        
+if __name__ = '__main__':
+    with MyFile(r'\code\a.txt', 'r') as text
+    	text.read()
+        
+# 使用with...as...的最大好处是在创建实例时，只会执行__init__函数和，__enter__函数，完成这个代码块后，才会自动执行__exit__函数，释放资源
+# 这个写法就是帮助我们自动释放资源
+```
+
 
